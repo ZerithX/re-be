@@ -18,10 +18,9 @@ if (!connectionString) {
 }
 
 const client = connectionString
-  ? postgres(connectionString + (connectionString.includes('?') ? '&' : '?') + 'sslmode=require&pgbouncer=true', {
-      max: 1,
+  ? postgres(connectionString, {
+      max: 10,
       prepare: false,
-      ssl: 'require',
       idle_timeout: 10,
     })
   : postgres({ max: 1 });

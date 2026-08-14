@@ -72,6 +72,17 @@ export const loginService = async (identifier: string, password: string, role?: 
     expiresIn: "1d",
   });
 
+  let sppgId: string | undefined;
+  let schoolId: string | undefined;
+
+  if (user.role === "sppg") {
+    const [profile] = await db.select({ id: sppg.id }).from(sppg).where(eq(sppg.userId, user.id));
+    if (profile) sppgId = profile.id;
+  } else if (user.role === "school") {
+    const [profile] = await db.select({ id: schools.id }).from(schools).where(eq(schools.userId, user.id));
+    if (profile) schoolId = profile.id;
+  }
+
   return {
     status: 200,
     data: {
@@ -82,6 +93,8 @@ export const loginService = async (identifier: string, password: string, role?: 
         id: user.id,
         email: user.email,
         role: user.role,
+        sppgId,
+        schoolId,
       },
     },
   };
